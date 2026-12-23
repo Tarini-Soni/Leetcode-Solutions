@@ -4,42 +4,36 @@ public:
         int n = nums.size();
 
         unordered_map<int, int> freq;
-        unordered_map<int , int> first;
-        unordered_map<int , int> last;
+        int length = INT_MAX;
 
-        int degree = 0;
-
-        for(int i =0; i<nums.size(); i++){
-
-            int num = nums[i];
-
-            freq[num]++;
-
-            if(first.find(num) == first.end()){
-                first[num] = i;
-            }
-
-            last[num] = i;
-
-            degree = max(degree , freq[num]);
-
+        for(int i = 0; i < n; i++) {
+            freq[nums[i]]++;
         }
 
-        int ans = nums.size();
+        int maxFreq = 0;
 
-        for(auto it : freq){
-            int num = it.first;
-
-            if(it.second == degree){
-                int length = last[num] - first[num] + 1;
-
-                ans = min(ans , length);
+        for(auto it : freq) {
+            if(it.second > maxFreq) {
+                maxFreq = it.second;
             }
         }
 
-        return ans;
+        unordered_map<int, int> first, last;
 
+        for(int i = 0; i < n; i++) {
+            if(first.find(nums[i]) == first.end()) {
+                first[nums[i]] = i;
+            }
 
-        
+            last[nums[i]] = i;
+        }
+
+        for(auto it : freq) {
+            if(it.second == maxFreq) {
+                length = min(length, last[it.first] - first[it.first] + 1);
+            }
+        }
+
+        return length;
     }
 };
